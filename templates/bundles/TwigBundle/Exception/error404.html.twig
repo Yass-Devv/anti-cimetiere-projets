@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block body %}
+    <section class="hero mx-auto text-center py-5">
+        <p class="display-1 fw-bold text-secondary mb-0">404</p>
+        <h1 class="h2 mb-3">Page introuvable</h1>
+        <p class="lead text-secondary mb-4">
+            Cette page n'existe pas, ou plus. Le projet a peut-être été supprimé.
+        </p>
+        {% if app.user %}
+            <a href="{{ path('app_project_index') }}" class="btn btn-primary">Retour à mes projets</a>
+        {% else %}
+            <a href="{{ path('app_home') }}" class="btn btn-primary">Retour à l'accueil</a>
+        {% endif %}
+    </section>
+{% endblock %}

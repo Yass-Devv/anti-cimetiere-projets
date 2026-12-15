@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+    <section class="hero mx-auto text-center py-5">
+        <p class="display-1 fw-bold text-secondary mb-0">403</p>
+        <h1 class="h2 mb-3">Accès refusé</h1>
+        <p class="lead text-secondary mb-4">
+            Cette page appartient à un autre membre, ou elle est réservée aux administrateurs.
+        </p>
+        {% if app.user %}
+            <a href="{{ path('app_project_index') }}" class="btn btn-primary">Retour à mes projets</a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn btn-primary">Se connecter</a>
+        {% endif %}
+    </section>
+{% endblock %}
