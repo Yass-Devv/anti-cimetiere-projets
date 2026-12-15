@@ -2,11 +2,15 @@
 
 namespace App\Controller;
 
+use App\Entity\Blocker;
 use App\Entity\MiniProject;
+use App\Entity\Step;
 use App\Entity\User;
 use App\Enum\MiniProjectStatus;
+use App\Form\BlockerType;
 use App\Form\MiniProjectType;
 use App\Form\ProjectFilterType;
+use App\Form\StepType;
 use App\Repository\MiniProjectRepository;
 use App\Security\Voter\MiniProjectVoter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -82,6 +86,12 @@ class MiniProjectController extends AbstractController
         return $this->render('mini_project/show.html.twig', [
             'project' => $project,
             'statuses' => MiniProjectStatus::cases(),
+            'stepForm' => $this->createForm(StepType::class, new Step(), [
+                'action' => $this->generateUrl('app_step_new', ['id' => $project->getId()]),
+            ]),
+            'blockerForm' => $this->createForm(BlockerType::class, new Blocker(), [
+                'action' => $this->generateUrl('app_blocker_new', ['id' => $project->getId()]),
+            ]),
         ]);
     }
 

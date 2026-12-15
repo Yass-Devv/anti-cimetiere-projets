@@ -44,7 +44,7 @@
     {% else %}
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             {% for project in projects %}
-                {% set doneCount = project.steps|filter(step => step.done)|length %}
+                {% set progress = project_progress(project) %}
                 <div class="col">
                     <article class="card h-100 shadow-sm{{ project.status.value in ['TERMINE', 'ABANDONNE'] ? ' opacity-75' }}">
                         <div class="card-body d-flex flex-column">
@@ -53,10 +53,16 @@
                                 <a href="{{ path('app_project_show', {id: project.id}) }}" class="stretched-link text-decoration-none">{{ project.title }}</a>
                             </h2>
                             <p class="card-text small mb-3"><span class="text-secondary">Prochaine action :</span> {{ project.nextAction }}</p>
-                            <p class="card-text small text-secondary mt-auto mb-0">
-                                {{ doneCount }}/{{ project.steps|length }} étape{{ project.steps|length > 1 ? 's' }} faite{{ doneCount > 1 ? 's' }}
-                                · mis à jour le {{ project.updatedAt|date('d/m/Y') }}
-                            </p>
+                            <div class="mt-auto">
+                                {{ include('mini_project/_progress.html.twig') }}
+                                <p class="card-text small text-secondary mt-2 mb-0">
+                                    {{ progress.percent }} % · {{ progress.doneSteps }}/{{ progress.totalSteps }} étape{{ progress.totalSteps > 1 ? 's' }}
+                                    {% if progress.blocked %}
+                                        · <span class="text-danger">{{ progress.openBlockers }} blocage{{ progress.openBlockers > 1 ? 's' }}</span>
+                                    {% endif %}
+                                    · mis à jour le {{ project.updatedAt|date('d/m/Y') }}
+                                </p>
+                            </div>
                         </div>
                     </article>
                 </div>

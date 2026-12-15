@@ -1,0 +1,4 @@
+<div class="progress" role="progressbar" aria-label="Progression" aria-valuenow="{{ progress.percent }}" aria-valuemin="0" aria-valuemax="100" style="height: 0.75rem">
+    <div class="progress-bar{{ progress.percent == 100 ? ' bg-success' }}" style="width: {{ progress.percent }}%"></div>
+</div>
+<span class="visually-hidden">{{ progress.percent }} %</span>

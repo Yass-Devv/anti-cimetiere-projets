@@ -28,9 +28,10 @@ class MiniProjectRepository extends ServiceEntityRepository
     public function findForOwner(User $owner, ?MiniProjectStatus $status = null, ?Theme $theme = null): array
     {
         $qb = $this->createQueryBuilder('p')
-            ->addSelect('t', 's')
+            ->addSelect('t', 's', 'b')
             ->join('p.theme', 't')
             ->leftJoin('p.steps', 's')
+            ->leftJoin('p.blockers', 'b')
             ->addSelect('CASE WHEN p.status = :active THEN 0 WHEN p.status = :paused THEN 1 ELSE 2 END AS HIDDEN statusOrder')
             ->andWhere('p.owner = :owner')
             ->setParameter('owner', $owner)
