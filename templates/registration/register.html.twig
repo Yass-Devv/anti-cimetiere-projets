@@ -1,19 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Créer un compte{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
+    <div class="card auth-card mx-auto shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-1">Créer un compte</h1>
+            <p class="text-secondary mb-4">Aucun email de confirmation : tu peux commencer tout de suite.</p>
 
-    {{ form_errors(registrationForm) }}
+            {{ form_start(registrationForm) }}
+                {{ form_errors(registrationForm) }}
+                {{ form_row(registrationForm.pseudo) }}
+                {{ form_row(registrationForm.email) }}
+                {{ form_row(registrationForm.plainPassword.first) }}
+                {{ form_row(registrationForm.plainPassword.second) }}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+                <button type="submit" class="btn btn-success w-100">Créer mon compte</button>
+            {{ form_end(registrationForm) }}
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+            <p class="text-center mt-3 mb-0">
+                Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+        </div>
+    </div>
 {% endblock %}
