@@ -30,6 +30,12 @@
                     <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
                         {% if app.user %}
                             <li class="nav-item">
+                                <a class="nav-link{{ app.current_route == 'app_project_index' ? ' active' }}" href="{{ path('app_project_index') }}">Mes projets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link{{ app.current_route == 'app_project_new' ? ' active' }}" href="{{ path('app_project_new') }}">Nouveau projet</a>
+                            </li>
+                            <li class="nav-item">
                                 <span class="navbar-text">Connecté en tant que <strong>{{ app.user.pseudo }}</strong></span>
                             </li>
                             <li class="nav-item">

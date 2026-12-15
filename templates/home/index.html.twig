@@ -12,7 +12,7 @@
         </p>
 
         {% if app.user %}
-            <p class="mb-0">Bienvenue, <strong>{{ app.user.pseudo }}</strong>. Tes projets arrivent à l'étape suivante.</p>
+            <a class="btn btn-primary btn-lg" href="{{ path('app_project_index') }}">Voir mes projets</a>
         {% else %}
             <div class="d-flex justify-content-center gap-2">
                 <a class="btn btn-success btn-lg" href="{{ path('app_register') }}">Créer un compte</a>

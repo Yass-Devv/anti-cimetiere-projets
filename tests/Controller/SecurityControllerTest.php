@@ -18,7 +18,7 @@ class SecurityControllerTest extends DatabaseWebTestCase
             '_password' => 'motdepasse',
         ]);
 
-        self::assertResponseRedirects('/');
+        self::assertResponseRedirects('/projets');
         $this->client->followRedirect();
         self::assertSelectorTextContains('.alert-success', 'Bon retour, Camille');
         self::assertSelectorTextContains('nav', 'Camille');
