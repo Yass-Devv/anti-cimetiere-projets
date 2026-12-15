@@ -34,9 +34,12 @@ abstract class DatabaseWebTestCase extends WebTestCase
         $schemaTool->createSchema($metadata);
     }
 
-    protected function createUser(string $email = 'camille@example.com', string $password = 'motdepasse', string $pseudo = 'Camille'): User
+    /**
+     * @param list<string> $roles
+     */
+    protected function createUser(string $email = 'camille@example.com', string $password = 'motdepasse', string $pseudo = 'Camille', array $roles = []): User
     {
-        $user = (new User())->setEmail($email)->setPseudo($pseudo);
+        $user = (new User())->setEmail($email)->setPseudo($pseudo)->setRoles($roles);
         $hasher = static::getContainer()->get(UserPasswordHasherInterface::class);
         $user->setPassword($hasher->hashPassword($user, $password));
 
