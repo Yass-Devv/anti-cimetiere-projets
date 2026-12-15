@@ -55,14 +55,14 @@ class MiniProject
     /**
      * @var Collection<int, Step>
      */
-    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'miniProject', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'miniProject', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $steps;
 
     /**
      * @var Collection<int, Blocker>
      */
-    #[ORM\OneToMany(targetEntity: Blocker::class, mappedBy: 'miniProject', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Blocker::class, mappedBy: 'miniProject', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['resolved' => 'ASC', 'createdAt' => 'DESC'])]
     private Collection $blockers;
 
