@@ -26,7 +26,7 @@ class Theme
     #[ORM\Column(length: 7)]
     #[Assert\NotBlank(message: 'La couleur est obligatoire.')]
     #[Assert\CssColor(formats: Assert\CssColor::HEX_LONG, message: 'La couleur doit être au format #RRGGBB.')]
-    private ?string $color = null;
+    private ?string $color = '#6C757D';
 
     /**
      * @var Collection<int, MiniProject>

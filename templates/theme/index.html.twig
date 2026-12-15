@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Thèmes{% endblock %}
+
+{% block body %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h2 mb-0">Thèmes</h1>
+            <p class="text-secondary mb-0">Les thèmes sont communs à tous les membres.</p>
+        </div>
+        <a href="{{ path('app_theme_new') }}" class="btn btn-success">+ Nouveau thème</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <ul class="list-group list-group-flush">
+            {% for row in rows %}
+                {% set theme = row.theme %}
+                <li class="list-group-item d-flex align-items-center gap-3">
+                    <span class="badge rounded-pill" style="background-color: {{ theme.color }}">{{ theme.name }}</span>
+                    <span class="text-secondary small flex-grow-1">{{ row.projectCount }} projet{{ row.projectCount > 1 ? 's' }}</span>
+                    <a href="{{ path('app_theme_edit', {id: theme.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                    <form method="post" action="{{ path('app_theme_delete', {id: theme.id}) }}" data-turbo-confirm="Supprimer le thème « {{ theme.name }} » ?">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete-theme-' ~ theme.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" aria-label="Supprimer le thème {{ theme.name }}"
+                            {% if row.projectCount > 0 %}disabled title="Utilisé par des projets"{% endif %}>Supprimer</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="list-group-item text-secondary">Aucun thème pour l'instant.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="card mx-auto shadow-sm" style="max-width: 480px">
+        <div class="card-body p-4">
+            <h1 class="h4 mb-4">{{ title }}</h1>
+
+            {{ form_start(form) }}
+                {{ form_row(form.name) }}
+                {{ form_row(form.color) }}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Enregistrer</button>
+                    <a href="{{ path('app_theme_index') }}" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

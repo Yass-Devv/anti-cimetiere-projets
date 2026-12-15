@@ -16,28 +16,21 @@ class ThemeRepository extends ServiceEntityRepository
         parent::__construct($registry, Theme::class);
     }
 
-//    /**
-//     * @return Theme[] Returns an array of Theme objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('t')
-//            ->andWhere('t.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('t.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Counts the projects of all users in each theme, for the admin page.
+     *
+     * @return list<array{theme: Theme, projectCount: int}>
+     */
+    public function findAllWithProjectCount(): array
+    {
+        $rows = $this->createQueryBuilder('t')
+            ->select('t AS theme', 'COUNT(p.id) AS projectCount')
+            ->leftJoin('t.miniProjects', 'p')
+            ->groupBy('t.id')
+            ->orderBy('t.name', 'ASC')
+            ->getQuery()
+            ->getResult();
 
-//    public function findOneBySomeField($value): ?Theme
-//    {
-//        return $this->createQueryBuilder('t')
-//            ->andWhere('t.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        return array_map(static fn (array $row): array => ['theme' => $row['theme'], 'projectCount' => (int) $row['projectCount']], $rows);
+    }
 }
