@@ -18,4 +18,17 @@ enum MiniProjectStatus: string
             self::Abandoned => 'Abandonné',
         };
     }
+
+    /**
+     * The Bootstrap color of the status badge.
+     */
+    public function color(): string
+    {
+        return match ($this) {
+            self::Active => 'primary',
+            self::Paused => 'warning',
+            self::Done => 'success',
+            self::Abandoned => 'secondary',
+        };
+    }
 }
