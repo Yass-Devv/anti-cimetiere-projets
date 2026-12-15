@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+    <div class="mx-auto" style="max-width: 640px">
+        <h1 class="h2 mb-4">Mon compte</h1>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Profil</h2>
+                {{ form_start(profileForm) }}
+                    {{ form_row(profileForm.pseudo) }}
+                    {{ form_row(profileForm.email) }}
+                    <button type="submit" class="btn btn-primary">Enregistrer le profil</button>
+                {{ form_end(profileForm) }}
+            </div>
+        </section>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Mot de passe</h2>
+                {{ form_start(passwordForm) }}
+                    {{ form_row(passwordForm.currentPassword) }}
+                    {{ form_row(passwordForm.newPassword.first) }}
+                    {{ form_row(passwordForm.newPassword.second) }}
+                    <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
+                {{ form_end(passwordForm) }}
+            </div>
+        </section>
+
+        <section class="card border-danger shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 text-danger mb-2">Supprimer mon compte</h2>
+                <p class="text-secondary">
+                    Cette action est définitive. Elle supprime ton compte et tes
+                    {{ projectCount }} projet{{ projectCount > 1 ? 's' }}, avec leurs étapes et leurs blocages.
+                </p>
+                {{ form_start(deleteForm, {attr: {'data-turbo-confirm': 'Supprimer définitivement ton compte et tous tes projets ?'}}) }}
+                    {{ form_row(deleteForm.password) }}
+                    <button type="submit" class="btn btn-danger">Supprimer mon compte</button>
+                {{ form_end(deleteForm) }}
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -41,7 +41,7 @@
                                 </li>
                             {% endif %}
                             <li class="nav-item">
-                                <span class="navbar-text">Connecté en tant que <strong>{{ app.user.pseudo }}</strong></span>
+                                <a class="nav-link{{ app.current_route == 'app_account' ? ' active' }}" href="{{ path('app_account') }}" title="Mon compte">👤 {{ app.user.pseudo }}</a>
                             </li>
                             <li class="nav-item">
                                 <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}">Se déconnecter</a>
