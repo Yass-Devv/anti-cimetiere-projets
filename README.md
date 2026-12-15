@@ -4,7 +4,7 @@ Une application Symfony pour terminer ses petits projets personnels au lieu
 de les abandonner. Chaque projet a un objectif final, une prochaine action
 concrète, des étapes ordonnées, des blocages et un thème.
 
-- Dépôt : https://github.com/Yass-Devv/anti-cimetiere-projets (privé)
+- Dépôt : https://github.com/Yass-Devv/anti-cimetiere-projets (public)
 - Technologies : Symfony 8.2, PHP 8.4 ou plus récent, Doctrine ORM, SQLite,
   Twig, Bootstrap 5 (via AssetMapper, sans build Node.js), Turbo.
 
@@ -196,11 +196,11 @@ Les statuts sont des enums PHP : `App\Enum\MiniProjectStatus` et
 
 ## Accès pour khodl
 
-Le dépôt est privé. L'utilisateur GitHub `khodl` est invité comme
-collaborateur avec le rôle **Write** : lire, cloner, pousser et ouvrir des
-pull requests.
+Le dépôt est public : tout le monde peut le lire et le cloner sans
+invitation. L'utilisateur GitHub `khodl` est aussi invité comme collaborateur
+avec le rôle **Write**, pour pouvoir pousser des commits.
 
-Pour accepter, `khodl` ouvre l'email d'invitation de GitHub, ou va sur
+Pour accepter l'invitation, `khodl` ouvre l'email d'invitation de GitHub, ou va sur
 https://github.com/Yass-Devv/anti-cimetiere-projets/invitations.
 
 Le propriétaire du dépôt peut vérifier l'accès ou renvoyer l'invitation :
