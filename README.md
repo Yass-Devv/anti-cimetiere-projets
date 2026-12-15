@@ -13,6 +13,10 @@ ordered steps, blockers and a theme. The interface is in French.
 - **Member area**: registration (pseudo, email, password typed twice, no
   confirmation email), login, logout. A new member is logged in right after
   registration.
+- **Account page** (`/mon-compte`): change the pseudo and the email, change
+  the password (the current password is required), delete the account. The
+  deletion asks for the password, deletes all the projects of the user, then
+  logs the user out.
 - **Projects**: list, create, show, edit, delete. Each member sees only the
   projects that the member owns.
   - Statuses: `ACTIF`, `EN_PAUSE`, `TERMINE`, `ABANDONNE`. A button on the
@@ -89,7 +93,7 @@ URL of a project of `khodl`, the application answers with a 403 error.
 php bin/phpunit
 ```
 
-The suite has 51 tests: unit tests for `MiniProjectVoter` and
+The suite has 58 tests: unit tests for `MiniProjectVoter` and
 `ProjectProgressService`, and functional tests for every page. The tests use
 a separate database, `var/data_test.db`. `tests/DatabaseWebTestCase.php`
 recreates the schema before each test, so the tests need no setup.
@@ -160,7 +164,7 @@ The statuses are PHP backed enums: `App\Enum\MiniProjectStatus` and
 |---|---|
 | `src/Entity/` | The 5 Doctrine entities, with their validation rules |
 | `src/Enum/` | Project and step statuses, with their French labels |
-| `src/Controller/` | `MiniProjectController`, `StepController`, `BlockerController`, `ThemeController`, `SecurityController`, `RegistrationController`, `HomeController` |
+| `src/Controller/` | `MiniProjectController`, `StepController`, `BlockerController`, `ThemeController`, `AccountController`, `SecurityController`, `RegistrationController`, `HomeController` |
 | `src/Form/` | Form types, including `ProjectFilterType` for the list filters |
 | `src/Security/Voter/MiniProjectVoter.php` | Grants `PROJECT_VIEW`, `PROJECT_EDIT` and `PROJECT_DELETE` to the owner of the project only. The step and blocker actions check `PROJECT_EDIT` on the parent project. |
 | `src/Service/ProjectProgressService.php` | Computes the progress: the share of steps marked "Fait", 100 % for a finished project, 0 % without steps, and the number of open blockers. Templates call it with the `project_progress()` Twig function. |
@@ -175,6 +179,7 @@ The statuses are PHP backed enums: `App\Enum\MiniProjectStatus` and
 |---|---|
 | `/` | Home page |
 | `/inscription`, `/connexion`, `/deconnexion` | Registration, login, logout |
+| `/mon-compte` | Profile, password and account deletion (member) |
 | `/projets` | Project list with filters (member) |
 | `/projets/nouveau`, `/projets/{id}`, `/projets/{id}/modifier` | Create, show, edit a project |
 | `/etapes/{id}/modifier`, `/blocages/{id}/modifier` | Edit a step or a blocker |
