@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Enum\StepStatus;
 use App\Repository\StepRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: StepRepository::class)]
 class Step
@@ -15,17 +16,32 @@ class Step
     private ?int $id = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: 'Le titre de l\'étape est obligatoire.')]
+    #[Assert\Length(max: 150)]
     private ?string $title = null;
 
     #[ORM\Column]
-    private ?int $position = null;
+    #[Assert\NotNull]
+    #[Assert\PositiveOrZero(message: 'L\'ordre doit être un nombre positif.')]
+    private ?int $position = 0;
 
     #[ORM\Column(enumType: StepStatus::class)]
-    private ?StepStatus $status = null;
+    #[Assert\NotNull]
+    private ?StepStatus $status = StepStatus::Todo;
 
     #[ORM\ManyToOne(inversedBy: 'steps')]
     #[ORM\JoinColumn(nullable: false)]
     private ?MiniProject $miniProject = null;
+
+    public function __toString(): string
+    {
+        return (string) $this->title;
+    }
+
+    public function isDone(): bool
+    {
+        return StepStatus::Done === $this->status;
+    }
 
     public function getId(): ?int
     {

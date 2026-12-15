@@ -8,8 +8,10 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MiniProjectRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class MiniProject
 {
     #[ORM\Id]
@@ -18,16 +20,22 @@ class MiniProject
     private ?int $id = null;
 
     #[ORM\Column(length: 120)]
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(max: 120)]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Décris l\'objectif final : à quoi ressemble « terminé » ?')]
     private ?string $goal = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Indique la prochaine action concrète.')]
+    #[Assert\Length(max: 255)]
     private ?string $nextAction = null;
 
     #[ORM\Column(enumType: MiniProjectStatus::class)]
-    private ?MiniProjectStatus $status = null;
+    #[Assert\NotNull]
+    private ?MiniProjectStatus $status = MiniProjectStatus::Active;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -41,24 +49,40 @@ class MiniProject
 
     #[ORM\ManyToOne(inversedBy: 'miniProjects')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Choisis un thème.')]
     private ?Theme $theme = null;
 
     /**
      * @var Collection<int, Step>
      */
     #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'miniProject', orphanRemoval: true)]
+    #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $steps;
 
     /**
      * @var Collection<int, Blocker>
      */
     #[ORM\OneToMany(targetEntity: Blocker::class, mappedBy: 'miniProject', orphanRemoval: true)]
+    #[ORM\OrderBy(['resolved' => 'ASC', 'createdAt' => 'DESC'])]
     private Collection $blockers;
 
     public function __construct()
     {
         $this->steps = new ArrayCollection();
         $this->blockers = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = $this->createdAt;
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->title;
+    }
+
+    #[ORM\PreUpdate]
+    public function touch(): void
+    {
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
