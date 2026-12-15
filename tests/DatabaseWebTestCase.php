@@ -2,7 +2,10 @@
 
 namespace App\Tests;
 
+use App\Entity\MiniProject;
+use App\Entity\Theme;
 use App\Entity\User;
+use App\Enum\MiniProjectStatus;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -38,5 +41,43 @@ abstract class DatabaseWebTestCase extends WebTestCase
         $this->entityManager->flush();
 
         return $user;
+    }
+
+    protected function createTheme(string $name = 'Dev', string $color = '#2563EB'): Theme
+    {
+        $theme = (new Theme())->setName($name)->setColor($color);
+
+        $this->entityManager->persist($theme);
+        $this->entityManager->flush();
+
+        return $theme;
+    }
+
+    protected function createProject(User $owner, Theme $theme, string $title = 'Mon projet', MiniProjectStatus $status = MiniProjectStatus::Active): MiniProject
+    {
+        $project = (new MiniProject())
+            ->setOwner($owner)
+            ->setTheme($theme)
+            ->setTitle($title)
+            ->setGoal('Un objectif clair.')
+            ->setNextAction('Une première action.')
+            ->setStatus($status);
+
+        $this->entityManager->persist($project);
+        $this->entityManager->flush();
+
+        return $project;
+    }
+
+    /**
+     * The test client reboots the kernel before each request, so read the
+     * project again with the entity manager of the new container.
+     */
+    protected function reloadProject(MiniProject $project): ?MiniProject
+    {
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+
+        return $entityManager->find(MiniProject::class, $project->getId());
     }
 }
