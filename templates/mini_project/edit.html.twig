@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier « {{ project.title }} »{% endblock %}
+
+{% block body %}
+    <div class="card mx-auto shadow-sm" style="max-width: 720px">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-4">Modifier le projet</h1>
+            {{ include('mini_project/_form.html.twig', {button_label: 'Enregistrer', cancel_path: path('app_project_show', {id: project.id})}) }}
+        </div>
+    </div>
+{% endblock %}

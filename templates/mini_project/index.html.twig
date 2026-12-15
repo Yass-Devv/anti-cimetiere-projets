@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes projets{% endblock %}
+
+{% block body %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h2 mb-0">Mes projets</h1>
+            <p class="text-secondary mb-0">{{ activeCount }} actif{{ activeCount > 1 ? 's' }} sur {{ activeLimit }} conseillés</p>
+        </div>
+        <a href="{{ path('app_project_new') }}" class="btn btn-success">+ Nouveau projet</a>
+    </div>
+
+    {% if activeCount > activeLimit %}
+        <div class="alert alert-warning" role="status">
+            <strong>Beaucoup de projets en même temps.</strong>
+            Tu as {{ activeCount }} projets actifs. Choisis les {{ activeLimit }} qui comptent le plus
+            et mets les autres en pause : tu les finiras plus vite.
+            <a href="{{ path('app_project_index', {status: 'ACTIF'}) }}" class="alert-link">Voir les projets actifs</a>
+        </div>
+    {% endif %}
+
+    {{ form_start(filterForm, {attr: {class: 'row g-2 align-items-end mb-4'}}) }}
+        <div class="col-sm-5 col-md-4">{{ form_row(filterForm.status, {row_attr: {class: 'mb-0'}}) }}</div>
+        <div class="col-sm-5 col-md-4">{{ form_row(filterForm.theme, {row_attr: {class: 'mb-0'}}) }}</div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Filtrer</button>
+            {% if isFiltered %}
+                <a href="{{ path('app_project_index') }}" class="btn btn-link">Tout afficher</a>
+            {% endif %}
+        </div>
+    {{ form_end(filterForm) }}
+
+    {% if projects is empty %}
+        <div class="text-center text-secondary py-5">
+            {% if isFiltered %}
+                <p class="mb-2">Aucun projet ne correspond à ces filtres.</p>
+                <a href="{{ path('app_project_index') }}">Afficher tous les projets</a>
+            {% else %}
+                <p class="mb-2">Tu n'as pas encore de projet.</p>
+                <a href="{{ path('app_project_new') }}" class="btn btn-success">Créer mon premier projet</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+            {% for project in projects %}
+                {% set doneCount = project.steps|filter(step => step.done)|length %}
+                <div class="col">
+                    <article class="card h-100 shadow-sm{{ project.status.value in ['TERMINE', 'ABANDONNE'] ? ' opacity-75' }}">
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-2">{{ include('mini_project/_badges.html.twig') }}</div>
+                            <h2 class="h5 card-title">
+                                <a href="{{ path('app_project_show', {id: project.id}) }}" class="stretched-link text-decoration-none">{{ project.title }}</a>
+                            </h2>
+                            <p class="card-text small mb-3"><span class="text-secondary">Prochaine action :</span> {{ project.nextAction }}</p>
+                            <p class="card-text small text-secondary mt-auto mb-0">
+                                {{ doneCount }}/{{ project.steps|length }} étape{{ project.steps|length > 1 ? 's' }} faite{{ doneCount > 1 ? 's' }}
+                                · mis à jour le {{ project.updatedAt|date('d/m/Y') }}
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

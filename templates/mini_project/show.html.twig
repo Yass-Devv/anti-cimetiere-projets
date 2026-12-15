@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_project_index') }}" class="small">&larr; Mes projets</a>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <div class="mb-1">{{ include('mini_project/_badges.html.twig') }}</div>
+            <h1 class="h2 mb-0">{{ project.title }}</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_project_edit', {id: project.id}) }}" class="btn btn-outline-primary">Modifier</a>
+            <form method="post" action="{{ path('app_project_delete', {id: project.id}) }}" onsubmit="return confirm('Supprimer ce projet, ses étapes et ses blocages ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-project-' ~ project.id) }}">
+                <button class="btn btn-outline-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card border-primary shadow-sm mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-primary text-uppercase mb-1">Prochaine action</h2>
+                    <p class="fs-5 mb-0">{{ project.nextAction }}</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-secondary text-uppercase mb-1">Objectif final</h2>
+                    <p class="mb-0">{{ project.goal|nl2br }}</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h2 class="h5">Étapes</h2>
+                    {% if project.steps is empty %}
+                        <p class="text-secondary mb-0">Aucune étape pour l'instant.</p>
+                    {% else %}
+                        <ol class="list-group list-group-numbered list-group-flush">
+                            {% for step in project.steps %}
+                                <li class="list-group-item{{ step.done ? ' text-decoration-line-through text-secondary' }}">{{ step.title }}</li>
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-secondary text-uppercase">Changer le statut</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for status in statuses|filter(status => status != project.status) %}
+                            <form method="post" action="{{ path('app_project_status', {id: project.id, status: status.value}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('project-status-' ~ project.id) }}">
+                                <button class="btn btn-sm btn-outline-{{ status.color }}">{{ status.label }}</button>
+                            </form>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5">Blocages</h2>
+                    {% if project.blockers is empty %}
+                        <p class="text-secondary mb-0">Aucun blocage. 👌</p>
+                    {% else %}
+                        <ul class="list-group list-group-flush">
+                            {% for blocker in project.blockers %}
+                                <li class="list-group-item px-0{{ blocker.resolved ? ' text-secondary' }}">
+                                    {{ blocker.resolved ? '✅' : '⚠️' }} {{ blocker.description }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="small text-secondary mt-3">Créé le {{ project.createdAt|date('d/m/Y') }} · mis à jour le {{ project.updatedAt|date('d/m/Y à H:i') }}</p>
+{% endblock %}
