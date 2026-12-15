@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <section class="hero mx-auto text-center py-5">
+        <h1 class="display-5 fw-bold mb-3">Finis ce que tu commences.</h1>
+        <p class="lead text-secondary mb-4">
+            Chaque projet a un objectif clair, une prochaine action concrète,
+            des étapes à cocher et ses blocages notés. Moins de projets en cours,
+            plus de projets terminés.
+        </p>
+
+        {% if app.user %}
+            <p class="mb-0">Bienvenue, <strong>{{ app.user.pseudo }}</strong>. Tes projets arrivent à l'étape suivante.</p>
+        {% else %}
+            <div class="d-flex justify-content-center gap-2">
+                <a class="btn btn-success btn-lg" href="{{ path('app_register') }}">Créer un compte</a>
+                <a class="btn btn-outline-secondary btn-lg" href="{{ path('app_login') }}">Se connecter</a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
