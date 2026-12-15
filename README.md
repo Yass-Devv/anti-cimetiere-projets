@@ -33,6 +33,9 @@ ordered steps, blockers and a theme. The interface is in French.
   `ProjectProgressService`.
 - **Themes** (admin only): list with the number of projects per theme,
   create, edit, delete. A theme that a project still uses cannot be deleted.
+- Error pages for 403 and 404 in French, in
+  `templates/bundles/TwigBundle/Exception/`. Symfony shows them only when
+  debug is off. In dev, open `/_error/403` or `/_error/404` to see them.
 - Every form is validated, with messages in French. Every action that
   changes data uses POST with a CSRF token, and shows a flash message.
 
@@ -93,7 +96,7 @@ URL of a project of `khodl`, the application answers with a 403 error.
 php bin/phpunit
 ```
 
-The suite has 58 tests: unit tests for `MiniProjectVoter` and
+The suite has 61 tests: unit tests for `MiniProjectVoter` and
 `ProjectProgressService`, and functional tests for every page. The tests use
 a separate database, `var/data_test.db`. `tests/DatabaseWebTestCase.php`
 recreates the schema before each test, so the tests need no setup.
