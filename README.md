@@ -1,49 +1,52 @@
 # Anti-Cimetière de Projets
 
-A Symfony application to finish small personal projects instead of
-abandoning them. Each project has a final goal, one concrete next action,
-ordered steps, blockers and a theme. The interface is in French.
+Une application Symfony pour terminer ses petits projets personnels au lieu
+de les abandonner. Chaque projet a un objectif final, une prochaine action
+concrète, des étapes ordonnées, des blocages et un thème.
 
-- Repository: https://github.com/Yass-Devv/anti-cimetiere-projets (private)
-- Stack: Symfony 8.2, PHP 8.4 or later, Doctrine ORM, SQLite, Twig, Bootstrap 5
-  (through AssetMapper, no Node.js build), Turbo.
+- Dépôt : https://github.com/Yass-Devv/anti-cimetiere-projets (privé)
+- Technologies : Symfony 8.2, PHP 8.4 ou plus récent, Doctrine ORM, SQLite,
+  Twig, Bootstrap 5 (via AssetMapper, sans build Node.js), Turbo.
 
-## Features
+## Fonctionnalités
 
-- **Member area**: registration (pseudo, email, password typed twice, no
-  confirmation email), login, logout. A new member is logged in right after
-  registration.
-- **Account page** (`/mon-compte`): change the pseudo and the email, change
-  the password (the current password is required), delete the account. The
-  deletion asks for the password, deletes all the projects of the user, then
-  logs the user out.
-- **Projects**: list, create, show, edit, delete. Each member sees only the
-  projects that the member owns.
-  - Statuses: `ACTIF`, `EN_PAUSE`, `TERMINE`, `ABANDONNE`. A button on the
-    project page changes the status in one click.
-  - Filters by status and by theme. A filtered list has its own URL, such as
-    `/projets?status=ACTIF&theme=2`.
-  - Focus alert: with more than 3 active projects, the list and a flash
-    message suggest pausing some of them.
-- **Steps**: quick add from the project page, check or uncheck in one click,
-  move up or down, edit (title, order, status), delete.
-- **Blockers**: quick add, resolve or reopen in one click (the resolution
-  date is saved), edit, delete.
-- **Progress**: a progress bar on each project, computed by
+- **Zone membre** : inscription (pseudo, email, mot de passe saisi deux fois,
+  sans email de confirmation), connexion, déconnexion. Un nouveau membre est
+  connecté dès son inscription.
+- **Page « Mon compte »** (`/mon-compte`) : modifier le pseudo et l'email,
+  changer le mot de passe (le mot de passe actuel est demandé), supprimer le
+  compte. La suppression demande le mot de passe, supprime tous les projets
+  du membre, puis le déconnecte.
+- **Projets** : liste, création, affichage, modification, suppression. Chaque
+  membre voit seulement ses propres projets.
+  - Statuts : `ACTIF`, `EN_PAUSE`, `TERMINE`, `ABANDONNE`. Sur la page d'un
+    projet, un bouton change le statut en un clic.
+  - Filtres par statut et par thème. Une liste filtrée a sa propre URL, par
+    exemple `/projets?status=ACTIF&theme=2`.
+  - Alerte de focus : au-delà de 3 projets actifs, la liste et un message
+    flash proposent d'en mettre quelques-uns en pause.
+- **Étapes** : ajout rapide depuis la page du projet, cocher ou décocher en
+  un clic, monter ou descendre, modifier (titre, ordre, statut), supprimer.
+- **Blocages** : ajout rapide, résoudre ou rouvrir en un clic (la date de
+  résolution est enregistrée), modifier, supprimer.
+- **Progression** : une barre de progression sur chaque projet, calculée par
   `ProjectProgressService`.
-- **Themes** (admin only): list with the number of projects per theme,
-  create, edit, delete. A theme that a project still uses cannot be deleted.
-- Error pages for 403 and 404 in French, in
-  `templates/bundles/TwigBundle/Exception/`. Symfony shows them only when
-  debug is off. In dev, open `/_error/403` or `/_error/404` to see them.
-- Every form is validated, with messages in French. Every action that
-  changes data uses POST with a CSRF token, and shows a flash message.
+- **Thèmes** (administrateurs seulement) : liste avec le nombre de projets par
+  thème, création, modification, suppression. Un thème encore utilisé par un
+  projet ne peut pas être supprimé.
+- Pages d'erreur 403 et 404 en français, dans
+  `templates/bundles/TwigBundle/Exception/`. Symfony les affiche seulement
+  quand le mode debug est désactivé. En dev, ouvrir `/_error/403` ou
+  `/_error/404` pour les voir.
+- Chaque formulaire est validé, avec des messages en français. Chaque action
+  qui modifie des données passe en POST avec un jeton CSRF, et affiche un
+  message flash.
 
 ## Installation
 
-Requirements: PHP 8.4 or later with the `pdo_sqlite` extension, and
-Composer. The [Symfony CLI](https://symfony.com/download) is optional: it
-provides the local web server.
+Prérequis : PHP 8.4 ou plus récent avec l'extension `pdo_sqlite`, et
+Composer. La [CLI Symfony](https://symfony.com/download) est facultative :
+elle fournit le serveur web local.
 
 ```bash
 git clone https://github.com/Yass-Devv/anti-cimetiere-projets.git
@@ -51,44 +54,44 @@ cd anti-cimetiere-projets
 composer install
 ```
 
-The default database is a SQLite file in `var/`, set in `.env`. To use
-another database, put a different `DATABASE_URL` in `.env.local`, which git
-ignores. The application does not use the PostgreSQL service in
-`compose.yaml`.
+La base de données par défaut est un fichier SQLite dans `var/`, défini dans
+`.env`. Pour utiliser une autre base, mettre un autre `DATABASE_URL` dans
+`.env.local`, que git ignore. L'application n'utilise pas le service
+PostgreSQL de `compose.yaml`.
 
-### Database: migrations and fixtures
+### Base de données : migrations et fixtures
 
 ```bash
 php bin/console doctrine:migrations:migrate --no-interaction
 php bin/console doctrine:fixtures:load --no-interaction
 ```
 
-- `doctrine:migrations:migrate` runs the migrations in `src/Migrations/` and
-  creates the tables. With SQLite, it also creates the database file
-  `var/data_dev.db`.
-- `doctrine:fixtures:load` empties the database, then loads the demo data of
-  `src/DataFixtures/AppFixtures.php`: 2 users, the 4 themes, 9 projects in
-  all four statuses, 35 steps and 8 blockers. Run it again at any time to
-  reset the demo data.
+- `doctrine:migrations:migrate` exécute les migrations de `src/Migrations/`
+  et crée les tables. Avec SQLite, cette commande crée aussi le fichier de la
+  base, `var/data_dev.db`.
+- `doctrine:fixtures:load` vide la base, puis charge les données de démo de
+  `src/DataFixtures/AppFixtures.php` : 2 utilisateurs, les 4 thèmes,
+  9 projets dans les quatre statuts, 35 étapes et 8 blocages. Relancer cette
+  commande à tout moment remet les données de démo à zéro.
 
-### Start the application
+### Lancer l'application
 
 ```bash
 symfony serve -d
 ```
 
-Then open http://127.0.0.1:8000. Without the Symfony CLI, use the PHP
-built-in server: `php -S 127.0.0.1:8000 -t public`.
+Ouvrir ensuite http://127.0.0.1:8000. Sans la CLI Symfony, utiliser le
+serveur intégré de PHP : `php -S 127.0.0.1:8000 -t public`.
 
-## Test accounts
+## Comptes de test
 
-| Email | Password | Role | What to test |
+| Email | Mot de passe | Rôle | Ce qu'on peut tester |
 |---|---|---|---|
-| `demo@anti-cimetiere.test` | `demo1234` | member | 7 projects, 4 of them active, so the focus alert is visible |
-| `khodl@anti-cimetiere.test` | `khodl1234` | admin (`ROLE_ADMIN`) | 2 projects, and the "Thèmes" page |
+| `demo@anti-cimetiere.test` | `demo1234` | membre | 7 projets, dont 4 actifs, donc l'alerte de focus est visible |
+| `khodl@anti-cimetiere.test` | `khodl1234` | administrateur (`ROLE_ADMIN`) | 2 projets, et la page « Thèmes » |
 
-Each account sees only its own projects. For example, when `demo` opens the
-URL of a project of `khodl`, the application answers with a 403 error.
+Chaque compte voit seulement ses propres projets. Par exemple, quand `demo`
+ouvre l'URL d'un projet de `khodl`, l'application répond par une erreur 403.
 
 ## Tests
 
@@ -96,25 +99,26 @@ URL of a project of `khodl`, the application answers with a 403 error.
 php bin/phpunit
 ```
 
-The suite has 61 tests: unit tests for `MiniProjectVoter` and
-`ProjectProgressService`, and functional tests for every page. The tests use
-a separate database, `var/data_test.db`. `tests/DatabaseWebTestCase.php`
-recreates the schema before each test, so the tests need no setup.
+La suite contient 61 tests : des tests unitaires pour `MiniProjectVoter` et
+`ProjectProgressService`, et des tests fonctionnels pour chaque page. Les
+tests utilisent une base séparée, `var/data_test.db`.
+`tests/DatabaseWebTestCase.php` recrée le schéma avant chaque test : les
+tests n'ont besoin d'aucune préparation.
 
-## Data model
+## Modèle de données
 
 ```mermaid
 erDiagram
-    USER ||--o{ MINI_PROJECT : owns
-    THEME ||--o{ MINI_PROJECT : classifies
-    MINI_PROJECT ||--o{ STEP : "has (ordered)"
-    MINI_PROJECT ||--o{ BLOCKER : has
+    USER ||--o{ MINI_PROJECT : possede
+    THEME ||--o{ MINI_PROJECT : classe
+    MINI_PROJECT ||--o{ STEP : "contient (ordonnees)"
+    MINI_PROJECT ||--o{ BLOCKER : contient
 
     USER {
         int id PK
         string email UK "180"
         json roles
-        string password "hashed"
+        string password "hache"
         string pseudo "50"
     }
     THEME {
@@ -145,76 +149,75 @@ erDiagram
         text description
         bool resolved
         datetime created_at
-        datetime resolved_at "nullable"
+        datetime resolved_at "peut etre vide"
         int mini_project_id FK
     }
 ```
 
-| Relation | Type | Rule |
+| Relation | Type | Règle |
 |---|---|---|
-| `MiniProject.owner` → `User` | ManyToOne, required | Deleting a user deletes the user's projects (`orphanRemoval`). |
-| `MiniProject.theme` → `Theme` | ManyToOne, required | A theme that a project uses cannot be deleted. |
-| `Step.miniProject` → `MiniProject` | ManyToOne, required | Deleting a project deletes its steps. Steps are sorted by `position`. |
-| `Blocker.miniProject` → `MiniProject` | ManyToOne, required | Deleting a project deletes its blockers. Open blockers come first. |
+| `MiniProject.owner` → `User` | ManyToOne, obligatoire | Supprimer un utilisateur supprime ses projets (`orphanRemoval`). |
+| `MiniProject.theme` → `Theme` | ManyToOne, obligatoire | Un thème utilisé par un projet ne peut pas être supprimé. |
+| `Step.miniProject` → `MiniProject` | ManyToOne, obligatoire | Supprimer un projet supprime ses étapes. Les étapes sont triées par `position`. |
+| `Blocker.miniProject` → `MiniProject` | ManyToOne, obligatoire | Supprimer un projet supprime ses blocages. Les blocages ouverts passent en premier. |
 
-The statuses are PHP backed enums: `App\Enum\MiniProjectStatus` and
-`App\Enum\StepStatus`. The step order column is called `position`, because
-`order` is a reserved word in SQL.
+Les statuts sont des enums PHP : `App\Enum\MiniProjectStatus` et
+`App\Enum\StepStatus`. La colonne de l'ordre des étapes s'appelle
+`position`, car `order` est un mot réservé en SQL.
 
-## Code structure
+## Structure du code
 
-| Path | Role |
+| Chemin | Rôle |
 |---|---|
-| `src/Entity/` | The 5 Doctrine entities, with their validation rules |
-| `src/Enum/` | Project and step statuses, with their French labels |
+| `src/Entity/` | Les 5 entités Doctrine, avec leurs règles de validation |
+| `src/Enum/` | Les statuts des projets et des étapes, avec leurs libellés en français |
 | `src/Controller/` | `MiniProjectController`, `StepController`, `BlockerController`, `ThemeController`, `AccountController`, `SecurityController`, `RegistrationController`, `HomeController` |
-| `src/Form/` | Form types, including `ProjectFilterType` for the list filters |
-| `src/Security/Voter/MiniProjectVoter.php` | Grants `PROJECT_VIEW`, `PROJECT_EDIT` and `PROJECT_DELETE` to the owner of the project only. The step and blocker actions check `PROJECT_EDIT` on the parent project. |
-| `src/Service/ProjectProgressService.php` | Computes the progress: the share of steps marked "Fait", 100 % for a finished project, 0 % without steps, and the number of open blockers. Templates call it with the `project_progress()` Twig function. |
-| `src/EventListener/LoginFlashListener.php` | Shows a welcome message after login |
-| `src/Repository/` | Queries: filtered project list, active project count, step order, project count per theme |
-| `templates/` | Twig templates, with the Bootstrap 5 form theme |
-| `tests/` | PHPUnit tests |
+| `src/Form/` | Les formulaires, dont `ProjectFilterType` pour les filtres de la liste |
+| `src/Security/Voter/MiniProjectVoter.php` | Accorde `PROJECT_VIEW`, `PROJECT_EDIT` et `PROJECT_DELETE` au propriétaire du projet uniquement. Les actions sur les étapes et les blocages vérifient `PROJECT_EDIT` sur le projet parent. |
+| `src/Service/ProjectProgressService.php` | Calcule la progression : la part d'étapes « Fait », 100 % pour un projet terminé, 0 % sans étape, et le nombre de blocages ouverts. Les templates l'appellent avec la fonction Twig `project_progress()`. |
+| `src/EventListener/LoginFlashListener.php` | Affiche un message de bienvenue après la connexion |
+| `src/Repository/` | Les requêtes : liste filtrée des projets, nombre de projets actifs, ordre des étapes, nombre de projets par thème |
+| `templates/` | Les templates Twig, avec le thème de formulaires Bootstrap 5 |
+| `tests/` | Les tests PHPUnit |
 
-### Main routes
+### Routes principales
 
 | URL | Page |
 |---|---|
-| `/` | Home page |
-| `/inscription`, `/connexion`, `/deconnexion` | Registration, login, logout |
-| `/mon-compte` | Profile, password and account deletion (member) |
-| `/projets` | Project list with filters (member) |
-| `/projets/nouveau`, `/projets/{id}`, `/projets/{id}/modifier` | Create, show, edit a project |
-| `/etapes/{id}/modifier`, `/blocages/{id}/modifier` | Edit a step or a blocker |
-| `/themes` | Theme management (admin) |
+| `/` | Accueil |
+| `/inscription`, `/connexion`, `/deconnexion` | Inscription, connexion, déconnexion |
+| `/mon-compte` | Profil, mot de passe et suppression du compte (membre) |
+| `/projets` | Liste des projets avec les filtres (membre) |
+| `/projets/nouveau`, `/projets/{id}`, `/projets/{id}/modifier` | Créer, afficher, modifier un projet |
+| `/etapes/{id}/modifier`, `/blocages/{id}/modifier` | Modifier une étape ou un blocage |
+| `/themes` | Gestion des thèmes (administrateur) |
 
-`php bin/console debug:router` lists every route.
+`php bin/console debug:router` liste toutes les routes.
 
-## Access for khodl
+## Accès pour khodl
 
-The repository is private. The GitHub user `khodl` is invited as a
-collaborator with the **Write** role: read, clone, push and open pull
-requests.
+Le dépôt est privé. L'utilisateur GitHub `khodl` est invité comme
+collaborateur avec le rôle **Write** : lire, cloner, pousser et ouvrir des
+pull requests.
 
-To accept, `khodl` opens the invitation email from GitHub, or goes to
+Pour accepter, `khodl` ouvre l'email d'invitation de GitHub, ou va sur
 https://github.com/Yass-Devv/anti-cimetiere-projets/invitations.
 
-The owner of the repository can check the access or send the invitation
-again:
+Le propriétaire du dépôt peut vérifier l'accès ou renvoyer l'invitation :
 
 ```bash
-# Lists pending invitations
+# Liste les invitations en attente
 gh api repos/Yass-Devv/anti-cimetiere-projets/invitations --jq '.[].invitee.login'
-# Invites khodl again with the Write role
+# Invite à nouveau khodl avec le rôle Write
 gh api --method PUT repos/Yass-Devv/anti-cimetiere-projets/collaborators/khodl -f permission=push
 ```
 
-Without the GitHub CLI: repository, **Settings**, **Collaborators**, **Add
-people**, `khodl`, role **Write**.
+Sans la CLI GitHub : dépôt, **Settings**, **Collaborators**, **Add people**,
+`khodl`, rôle **Write**.
 
-## Commit conventions
+## Conventions de commit
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
+Les commits suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/) :
 `feat(scope): ...`, `fix(scope): ...`, `test(scope): ...`, `build(deps): ...`,
-`docs: ...`. `git log --oneline` shows the history of the project, step by
-step.
+`docs: ...`. `git log --oneline` montre l'historique du projet, étape par
+étape.
