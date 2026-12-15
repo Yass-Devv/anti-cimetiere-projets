@@ -23,8 +23,8 @@ class AppFixtures extends Fixture
     ];
 
     private const USERS = [
-        ['email' => 'demo@anti-cimetiere.test', 'pseudo' => 'Demo', 'password' => 'demo1234'],
-        ['email' => 'khodl@anti-cimetiere.test', 'pseudo' => 'khodl', 'password' => 'khodl1234'],
+        ['email' => 'demo@anti-cimetiere.test', 'pseudo' => 'Demo', 'password' => 'demo1234', 'roles' => []],
+        ['email' => 'khodl@anti-cimetiere.test', 'pseudo' => 'khodl', 'password' => 'khodl1234', 'roles' => ['ROLE_ADMIN']],
     ];
 
     /**
@@ -206,7 +206,7 @@ class AppFixtures extends Fixture
 
         $users = [];
         foreach (self::USERS as $data) {
-            $user = (new User())->setEmail($data['email'])->setPseudo($data['pseudo']);
+            $user = (new User())->setEmail($data['email'])->setPseudo($data['pseudo'])->setRoles($data['roles']);
             $user->setPassword($this->passwordHasher->hashPassword($user, $data['password']));
             $users[$data['email']] = $user;
             $manager->persist($user);
